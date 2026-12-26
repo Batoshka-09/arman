@@ -387,6 +387,34 @@ details.matrix>summary{padding:0 22px}
  .timeline time{text-align:left;font-size:.95rem;padding-top:10px}
  .timeline div{padding:9px 12px}
 }
+
+/* первый экран: текст слева, фото справа */
+.hero2.split{display:block;min-height:0;padding:0;color:var(--ink);background:var(--surf);position:relative;overflow:hidden}
+.hero2.split::before{display:none}
+.split .hphoto{position:absolute;top:0;right:0;bottom:0;width:52%;z-index:0}
+.split .hphoto img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.split .hphoto::before{content:"";position:absolute;top:0;bottom:0;left:-6rem;width:6rem;background:var(--acc-l);opacity:.6}
+.split .hin{position:relative;z-index:1;padding-top:5.5rem;padding-bottom:3rem}
+.split .htext{max-width:min(23rem,calc(48vw - 40px));min-height:330px}
+@media (min-width:901px) and (max-width:1199px){nav.menu a.hide-s{display:none}}
+.split .since{color:var(--acc)}
+.split h1{color:var(--ink);text-shadow:none;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1.05;max-width:12ch}
+.split .hlead{color:var(--mut);font-size:1.25rem;line-height:1.6}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:2.4rem}
+.hbtns .btn{min-height:56px}
+.split .qbook{position:relative;z-index:2;border:1px solid var(--line);box-shadow:0 14px 34px rgba(16,40,70,.18)}
+.hdrcall{display:none;min-height:46px;padding:8px 18px;margin-left:12px;white-space:nowrap;order:3}
+@media (min-width:1200px){.hdrcall{display:inline-flex;align-items:center}header.site .wrap{max-width:1280px}header.site nav.menu a{padding:10px 9px}}
+@media (max-width:900px){
+ .split .hphoto{position:relative;width:100%;height:240px}
+ .split .hphoto::before{display:none}
+ .split .hin{padding-top:1.6rem;padding-bottom:2.4rem}
+ .split .htext{min-height:0;max-width:none}
+ .split h1{font-size:2.3rem}
+ .split .hlead{font-size:1.1rem;margin:.8rem 0 1.2rem}
+ .hbtns{flex-direction:column;margin-bottom:1.4rem}
+ .hbtns .btn{width:100%}
+}
 </style>
 </head>
 <body>
@@ -403,18 +431,22 @@ details.matrix>summary{padding:0 22px}
   <span><strong>Арман</strong><small>санаторий-профилакторий</small></span>
  </a>
  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu">☰ Меню</button>
+ <a class="btn hdrcall" href="tel:+77212933046">Забронировать</a>
  <nav class="menu" id="menu" aria-label="Разделы сайта">
   <a href="#prices">Цены</a><a href="#services">Лечение</a><a href="#about" class="hide-s">О нас</a><a href="#rest" class="hide-s">Отдых</a><a href="#reviews" class="hide-s">Отзывы</a><a href="#book">Как записаться</a><a href="#faq" class="hide-s">Вопросы</a><a href="#contacts">Контакты</a>
  </nav>
 </div></header>
 
 <main id="main">
-<section class="hero2" id="top">
- <img class="hbg" src="img/g03.jpg" alt="">
+<section class="hero2 split" id="top">
+ <div class="hphoto"><img src="img/g03.jpg" alt="Здание санатория «Арман»"></div>
  <div class="wrap hin">
-  <span class="since">Работаем с 1976 года · Караганда</span>
-  <h1>Санаторий-профилакторий «Арман»</h1>
-  <p class="hlead">Лечение и отдых круглый год. Проживание, трёхразовое питание и процедуры — в одной путёвке.</p>
+  <div class="htext">
+   <span class="since">Работаем с 1976 года · Караганда</span>
+   <h1>Санаторий «Арман»</h1>
+   <p class="hlead">Лечение и отдых круглый год. Проживание, трёхразовое питание и процедуры — в одной путёвке.</p>
+   <div class="hbtns"><a class="btn" href="tel:+77212933046">Позвонить и забронировать</a><a class="btn out" href="#prices">Посмотреть цены</a></div>
+  </div>
   <form class="qbook" id="qbook" aria-label="Быстрый расчёт стоимости">
    <div class="qf"><label for="q-room">Номер</label>
     <select id="q-room">
