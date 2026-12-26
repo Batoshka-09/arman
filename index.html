@@ -415,6 +415,22 @@ details.matrix>summary{padding:0 22px}
  .hbtns{flex-direction:column;margin-bottom:1.4rem}
  .hbtns .btn{width:100%}
 }
+
+/* отдельные страницы */
+[data-page][hidden]{display:none!important}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:6px;min-height:120px;padding:20px 22px;background:var(--surf);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);position:relative}
+.tile b{font-size:1.25rem;line-height:1.25;color:var(--acc);padding-right:2rem}
+.tile b::after{content:"→";position:absolute;right:22px;top:18px;font-size:1.4rem}
+.tile span{color:var(--mut);font-size:.95rem;line-height:1.4}
+.tile:hover{border-color:var(--acc)}
+nav.menu a[aria-current="page"]{background:var(--acc-l);color:var(--acc)}
+.callband{background:var(--acc-l);padding:22px 0}
+.callband .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.callband p{margin:0;font-size:1.1rem}
+.callband .btn{min-height:52px}
+@media (max-width:700px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{min-height:110px;padding:14px}.tile b{font-size:1.05rem;padding-right:1.4rem}.tile b::after{right:12px;top:12px;font-size:1.2rem}.tile span{font-size:.85rem}.callband .btn{width:100%}}
+@media (max-width:360px){.tiles{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -433,12 +449,12 @@ details.matrix>summary{padding:0 22px}
  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu">☰ Меню</button>
  <a class="btn hdrcall" href="tel:+77212933046">Забронировать</a>
  <nav class="menu" id="menu" aria-label="Разделы сайта">
-  <a href="#prices">Цены</a><a href="#services">Лечение</a><a href="#about" class="hide-s">О нас</a><a href="#rest" class="hide-s">Отдых</a><a href="#reviews" class="hide-s">Отзывы</a><a href="#book">Как записаться</a><a href="#faq" class="hide-s">Вопросы</a><a href="#contacts">Контакты</a>
+  <a href="#top">Главная</a><a href="#prices">Цены</a><a href="#services">Лечение</a><a href="#rest" class="hide-s">Отдых</a><a href="#about" class="hide-s">О нас</a><a href="#book">Как записаться</a><a href="#faq" class="hide-s">Вопросы</a><a href="#contacts">Контакты</a>
  </nav>
 </div></header>
 
 <main id="main">
-<section class="hero2 split" id="top">
+<section class="hero2 split" id="top" data-page="home">
  <div class="hphoto"><img src="img/g03.jpg" alt="Здание санатория «Арман»"></div>
  <div class="wrap hin">
   <div class="htext">
@@ -464,14 +480,20 @@ details.matrix>summary{padding:0 22px}
  </div>
 </section>
 
-<div class="wrap"><ul class="trust" aria-label="Коротко о санатории">
+<div class="wrap" data-page="home"><ul class="trust" aria-label="Коротко о санатории">
  <li><b>50 лет</b><span>работаем с 1976 года</span></li>
  <li><b>110 мест</b><span>принимаем круглый год</span></li>
  <li><b>7–10 дней</b><span>обычный курс лечения</span></li>
  <li><b>3 раза</b><span>в день питание</span></li>
 </ul></div>
 
-<section id="prices" aria-labelledby="h-prices"><div class="wrap">
+<section id="sections" data-page="home" aria-labelledby="h-sec"><div class="wrap">
+ <h2 id="h-sec">Что вас интересует?</h2>
+ <p class="sub">Нажмите на раздел — откроется отдельная страница.</p>
+ <div class="tiles"><a class="tile" href="#prices"><b>Цены и номера</b><span>Сколько стоит путёвка, калькулятор</span></a><a class="tile" href="#services"><b>Лечение</b><span>16 видов процедур и с чем помогаем</span></a><a class="tile" href="#rest"><b>Отдых и распорядок</b><span>Бассейн, территория, день по часам</span></a><a class="tile" href="#about"><b>О санатории</b><span>История с 1976 года и наши врачи</span></a><a class="tile" href="#book"><b>Как записаться</b><span>3 шага и что взять с собой</span></a><a class="tile" href="#faq"><b>Вопросы</b><span>Ответы на частые вопросы</span></a><a class="tile" href="#contacts"><b>Контакты</b><span>Адрес, карта и телефоны</span></a></div>
+</div></section>
+
+<section id="prices" data-page="prices" aria-labelledby="h-prices"><div class="wrap">
  <h2 id="h-prices">Цены на 2026 год</h2>
  <p class="sub">Стоимость одного дня за одного человека. В цену входят <b>проживание, лечение и питание</b>.</p>
  <div class="rooms">
@@ -558,21 +580,21 @@ details.matrix>summary{padding:0 22px}
  <p class="small" style="margin-top:1rem">Цены взяты с сайта sanprof-arman.kz. Перед поездкой обязательно уточните их по телефону.</p>
 </div></section>
 
-<section id="pick" aria-labelledby="h-pick"><div class="wrap">
+<section id="pick" data-page="services" aria-labelledby="h-pick"><div class="wrap">
  <h2 id="h-pick">С какой проблемой вы едете лечиться?</h2>
  <p class="sub">Выберите свой случай — покажем, какое лечение есть в санатории и о чём спросить врача.</p>
  <div class="worry" id="worry"></div>
  <div class="advice" id="advice" hidden aria-live="polite"></div>
 </div></section>
 
-<section class="alt" id="services" aria-labelledby="h-svc"><div class="wrap">
+<section class="alt" id="services" data-page="services" aria-labelledby="h-svc"><div class="wrap">
  <h2 id="h-svc">Лечение в санатории</h2>
  <p class="sub">16 направлений лечения. Нажмите на фото, чтобы увеличить его.</p>
  <div class="svc collapsed" id="svc"></div>
  <div class="more-wrap"><button type="button" class="btn out" id="svc-more" aria-expanded="false">Показать все 16 видов лечения</button></div>
 </div></section>
 
-<section id="about" aria-labelledby="h-about"><div class="wrap">
+<section id="about" data-page="about" aria-labelledby="h-about"><div class="wrap">
  <h2 id="h-about">О санатории</h2>
  <p class="sub">«Арман» стоит в тихой части Караганды, недалеко от станции Караганда-Сортировочная, вдали от оживлённых дорог.</p>
  <div class="aboutgrid">
@@ -592,7 +614,7 @@ details.matrix>summary{padding:0 22px}
  </div>
 </div></section>
 
-<section id="rest" aria-labelledby="h-rest"><div class="wrap">
+<section id="rest" data-page="rest" aria-labelledby="h-rest"><div class="wrap">
  <h2 id="h-rest">Отдых и территория</h2>
  <p class="sub">Санаторий стоит в тихом месте вдали от шумных дорог. Территория озеленена и благоустроена.</p>
  <ul class="check rest">
@@ -612,7 +634,7 @@ details.matrix>summary{padding:0 22px}
  </div>
 </div></section>
 
-<section class="alt" id="reviews" aria-labelledby="h-rev"><div class="wrap">
+<section class="alt" id="reviews" data-page="home" aria-labelledby="h-rev"><div class="wrap">
  <h2 id="h-rev">Отзывы отдыхающих</h2>
  <p class="sub">Отрывки из отзывов, которые гости оставили на сайте санатория в 2015 году.</p>
  <div class="revs">
@@ -624,7 +646,7 @@ details.matrix>summary{padding:0 22px}
  <p class="small" style="margin-top:1rem"><a href="https://sanprof-arman.kz/reviews" target="_blank" rel="noopener">Читать все отзывы на сайте санатория →</a></p>
 </div></section>
 
-<section id="day" aria-labelledby="h-day"><div class="wrap">
+<section id="day" data-page="rest" aria-labelledby="h-day"><div class="wrap">
  <h2 id="h-day">Распорядок дня</h2>
  <p class="sub">Так выглядит обычный день в санатории. Время взято с сайта санатория, перед поездкой уточните его у администратора.</p>
  <ol class="timeline">
@@ -642,7 +664,7 @@ details.matrix>summary{padding:0 22px}
  </div>
 </div></section>
 
-<section class="alt" id="book" aria-labelledby="h-book"><div class="wrap">
+<section class="alt" id="book" data-page="book" aria-labelledby="h-book"><div class="wrap">
  <h2 id="h-book">Как записаться в санаторий</h2>
  <p class="sub">Всего три шага. Если что-то непонятно — позвоните, вам всё спокойно объяснят.</p>
  <div class="bookgrid">
@@ -681,7 +703,7 @@ details.matrix>summary{padding:0 22px}
  </div>
 </div></section>
 
-<section id="faq" aria-labelledby="h-faq"><div class="wrap">
+<section id="faq" data-page="faq" aria-labelledby="h-faq"><div class="wrap">
  <h2 id="h-faq">Частые вопросы</h2>
  <p class="sub">Нажмите на вопрос, чтобы прочитать ответ.</p>
  <div class="faq">
@@ -694,7 +716,7 @@ details.matrix>summary{padding:0 22px}
  </div>
 </div></section>
 
-<section class="alt" id="contacts" aria-labelledby="h-ct"><div class="wrap">
+<section class="alt" id="contacts" data-page="contacts" aria-labelledby="h-ct"><div class="wrap">
  <h2 id="h-ct">Контакты</h2>
  <p class="sub">Ждём вас в Караганде.</p>
  <div class="contacts">
@@ -703,6 +725,7 @@ details.matrix>summary{padding:0 22px}
   <div class="ccard"><h3>Официальный сайт</h3><p><a href="https://sanprof-arman.kz/" target="_blank" rel="noopener">sanprof-arman.kz</a></p><p class="small">Там есть отзывы, правила проживания и новости санатория.</p></div>
  </div>
 </div></section>
+<div class="callband" aria-label="Связаться с санаторием"><div class="wrap"><p><b>Остались вопросы?</b> Позвоните, вам всё спокойно объяснят.</p><a class="btn" href="tel:+77212933046">+7 7212 93-30-46</a></div></div>
 </main>
 
 <button type="button" class="totop" id="totop" aria-label="Наверх">↑</button>
@@ -773,6 +796,25 @@ $('#pk-print').onclick=()=>{document.body.classList.add('print-list');window.pri
 pkUpd();
 
 
+
+/* отдельные страницы по меню */
+{const secs=[...document.querySelectorAll('main [data-page]')],links=[...document.querySelectorAll('nav.menu a')];
+const T={home:'Санаторий «Арман»',prices:'Цены — Санаторий «Арман»',services:'Лечение — Санаторий «Арман»',rest:'Отдых — Санаторий «Арман»',about:'О санатории — Санаторий «Арман»',book:'Как записаться — Санаторий «Арман»',faq:'Вопросы — Санаторий «Арман»',contacts:'Контакты — Санаторий «Арман»'};
+let cur='';
+const pageOf=el=>{const p=el&&el.closest('[data-page]');return p?p.dataset.page:''};
+function route(){const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);let pg=pageOf(el);
+ if(id==='main'||(el&&!pg&&!el.closest('main')))return;
+ if(!pg)pg='home';
+ const changed=pg!==cur;cur=pg;
+ secs.forEach(x=>x.hidden=x.dataset.page!==pg);
+ links.forEach(a=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(pageOf(t)===pg)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=T[pg]||T.home;
+ const first=secs.find(x=>x.dataset.page===pg);
+ const toTop=!el||el===first||links.some(l=>l.getAttribute('href')==='#'+id);
+ requestAnimationFrame(()=>{if(toTop)window.scrollTo({top:0,behavior:'instant'});else el.scrollIntoView({behavior:changed?'instant':'smooth'})});
+}
+addEventListener('hashchange',route);route();addEventListener('load',()=>{const id=location.hash.slice(1);if(!id||links.some(l=>l.getAttribute('href')==='#'+id))window.scrollTo({top:0,behavior:'instant'})});}
+
 /* меню на телефоне */
 const bg=$('#burger'),mn=$('#menu');
 bg.onclick=()=>{const o=!mn.classList.contains('open');mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'✕ Закрыть':'☰ Меню'};
@@ -780,7 +822,7 @@ mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList
 
 /* быстрый расчёт сверху */
 try{$('#q-date').min=new Date().toISOString().slice(0,10)}catch(e){}
-function toCalc(price,days,date){$('#c-room').value=price;if(days)st.days=+days;if(date!==undefined)$('#c-date').value=date;calc();$('#calc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function toCalc(price,days,date){$('#c-room').value=price;if(days)st.days=+days;if(date!==undefined)$('#c-date').value=date;calc();if(location.hash==='#calc')$('#calc').scrollIntoView();else location.hash='calc'}
 $('#qbook').onsubmit=e=>{e.preventDefault();toCalc($('#q-room').value,$('#q-days').value,$('#q-date').value)};
 document.querySelectorAll('.rcalc').forEach(b=>b.onclick=()=>toCalc(b.dataset.price));
 
