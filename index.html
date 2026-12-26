@@ -431,6 +431,13 @@ nav.menu a[aria-current="page"]{background:var(--acc-l);color:var(--acc)}
 .callband .btn{min-height:52px}
 @media (max-width:700px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{min-height:110px;padding:14px}.tile b{font-size:1.05rem;padding-right:1.4rem}.tile b::after{right:12px;top:12px;font-size:1.2rem}.tile span{font-size:.85rem}.callband .btn{width:100%}}
 @media (max-width:360px){.tiles{grid-template-columns:1fr}}
+
+.food{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.food>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;box-shadow:var(--shadow);cursor:zoom-in}
+.meals{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.meals li{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:1.1rem}
+.meals span{font-weight:700;color:var(--acc);white-space:nowrap}
+@media (max-width:700px){.food{grid-template-columns:1fr;gap:16px}.food .hours{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -490,7 +497,7 @@ nav.menu a[aria-current="page"]{background:var(--acc-l);color:var(--acc)}
 <section id="sections" data-page="home" aria-labelledby="h-sec"><div class="wrap">
  <h2 id="h-sec">Что вас интересует?</h2>
  <p class="sub">Нажмите на раздел — откроется отдельная страница.</p>
- <div class="tiles"><a class="tile" href="#prices"><b>Цены и номера</b><span>Сколько стоит путёвка, калькулятор</span></a><a class="tile" href="#services"><b>Лечение</b><span>16 видов процедур и с чем помогаем</span></a><a class="tile" href="#rest"><b>Отдых и распорядок</b><span>Бассейн, территория, день по часам</span></a><a class="tile" href="#about"><b>О санатории</b><span>История с 1976 года и наши врачи</span></a><a class="tile" href="#book"><b>Как записаться</b><span>3 шага и что взять с собой</span></a><a class="tile" href="#faq"><b>Вопросы</b><span>Ответы на частые вопросы</span></a><a class="tile" href="#contacts"><b>Контакты</b><span>Адрес, карта и телефоны</span></a></div>
+ <div class="tiles"><a class="tile" href="#prices"><b>Цены и номера</b><span>Сколько стоит путёвка, калькулятор</span></a><a class="tile" href="#services"><b>Лечение</b><span>16 видов процедур и с чем помогаем</span></a><a class="tile" href="#rest"><b>Отдых и питание</b><span>Бассейн, столовая, день по часам</span></a><a class="tile" href="#about"><b>О санатории</b><span>История с 1976 года и наши врачи</span></a><a class="tile" href="#book"><b>Как записаться</b><span>3 шага и что взять с собой</span></a><a class="tile" href="#faq"><b>Вопросы</b><span>Ответы на частые вопросы</span></a><a class="tile" href="#contacts"><b>Контакты</b><span>Адрес, карта и телефоны</span></a></div>
 </div></section>
 
 <section id="prices" data-page="prices" aria-labelledby="h-prices"><div class="wrap">
@@ -646,6 +653,26 @@ nav.menu a[aria-current="page"]{background:var(--acc-l);color:var(--acc)}
  <p class="small" style="margin-top:1rem"><a href="https://sanprof-arman.kz/reviews" target="_blank" rel="noopener">Читать все отзывы на сайте санатория →</a></p>
 </div></section>
 
+<section class="alt" id="pitanie" data-page="rest" aria-labelledby="h-food"><div class="wrap">
+ <h2 id="h-food">Питание</h2>
+ <p class="sub">Питание входит в стоимость путёвки. Столовая находится в том же здании, что и номера и лечебное отделение, поэтому зимой на улицу выходить не нужно.</p>
+ <div class="food">
+  <img class="zoom" src="img/g_stol.jpg" alt="Столовая санатория с накрытыми столами" loading="lazy">
+  <div>
+   <ul class="meals">
+    <li><b>Завтрак</b><span>8:00 – 9:00</span></li>
+    <li><b>Обед</b><span>13:00 – 14:00</span></li>
+    <li><b>Ужин</b><span>18:00 – 19:00</span></li>
+   </ul>
+   <div class="hours">
+    <div><b>Сколько раз в день</b><span>3 раза</span></div>
+    <div><b>Диетическое меню</b><span>уточняется — спросите по телефону</span></div>
+   </div>
+   <p class="small" style="margin:.9rem 0 0">Время питания взято с сайта санатория. Перед поездкой уточните у администратора: <a href="tel:+77212933058">+7 7212 93-30-58</a>.</p>
+  </div>
+ </div>
+</div></section>
+
 <section id="day" data-page="rest" aria-labelledby="h-day"><div class="wrap">
  <h2 id="h-day">Распорядок дня</h2>
  <p class="sub">Так выглядит обычный день в санатории. Время взято с сайта санатория, перед поездкой уточните его у администратора.</p>
@@ -734,7 +761,7 @@ nav.menu a[aria-current="page"]{background:var(--acc-l);color:var(--acc)}
 
 <footer class="foot"><div class="wrap fgrid">
  <div><div class="flogo">Арман</div><p>Санаторий-профилакторий в Караганде. Лечение и отдых с 1976 года.</p></div>
- <div><h3>Разделы</h3><ul><li><a href="#prices">Цены</a></li><li><a href="#calc">Калькулятор</a></li><li><a href="#services">Лечение</a></li><li><a href="#about">О санатории</a></li><li><a href="#rest">Отдых</a></li><li><a href="#reviews">Отзывы</a></li><li><a href="#day">Распорядок дня</a></li><li><a href="#faq">Вопросы</a></li></ul></div>
+ <div><h3>Разделы</h3><ul><li><a href="#prices">Цены</a></li><li><a href="#calc">Калькулятор</a></li><li><a href="#services">Лечение</a></li><li><a href="#about">О санатории</a></li><li><a href="#rest">Отдых</a></li><li><a href="#reviews">Отзывы</a></li><li><a href="#pitanie">Питание</a></li><li><a href="#day">Распорядок дня</a></li><li><a href="#faq">Вопросы</a></li></ul></div>
  <div><h3>Бронирование</h3><ul><li><a href="tel:+77212933046">+7 7212 93-30-46</a></li><li><a href="tel:+77212931837">+7 7212 93-18-37</a></li><li><a href="tel:+77773007120">+7 777 300-71-20</a></li></ul></div>
  <div><h3>Адрес</h3><p>г. Караганда,<br>ул. М. Махметова, 2</p><p><a href="https://www.google.com/maps/search/?api=1&query=Караганда+Махметова+2+санаторий+Арман" target="_blank" rel="noopener">Открыть на карте →</a></p></div>
 </div>
